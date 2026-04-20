@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Root -->
+    <xs:element name="GroupData" type="GroupDataType"/>
+
+    <!-- ================= GROUP DATA ================= -->
+    <xs:complexType name="GroupDataType">
+        <xs:sequence>
+            <xs:element name="Characteristics" type="CharacteristicsType" minOccurs="0"/>
+            <xs:element name="GroupData" type="GroupDataType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+
+        <!-- ATTRIBUTES -->
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="resourceBundleID" type="xs:string"/>
+        <xs:attribute name="genericProductVersion" type="xs:string"/>
+        <xs:attribute name="index" type="xs:int"/>
+        <xs:attribute name="panel" type="xs:string"/>
+        <xs:attribute name="valid" type="xs:boolean"/>
+        <xs:attribute name="grouped" type="xs:string"/>
+        <xs:attribute name="maxOccurence" type="xs:int"/>
+        <xs:attribute name="isTemplateBased" type="xs:boolean"/>
+        <xs:attribute name="isMultiOccurrence" type="xs:boolean"/>
+        <xs:attribute name="uniqueIndex" type="xs:int"/>
+    </xs:complexType>
+
+    <!-- ================= CHARACTERISTICS ================= -->
+    <xs:complexType name="CharacteristicsType">
+        <xs:sequence>
+            <xs:element name="Characteristic" type="CharacteristicType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ================= CHARACTERISTIC ================= -->
+    <xs:complexType name="CharacteristicType">
+        <xs:sequence>
+            <xs:element name="ParentStructure" type="StructureType" minOccurs="0"/>
+            <xs:element name="CurrentStructure" type="StructureType" minOccurs="0"/>
+        </xs:sequence>
+
+        <!-- ATTRIBUTES -->
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="fieldType" type="xs:string"/>
+        <xs:attribute name="resourceBundleID" type="xs:string"/>
+        <xs:attribute name="referencedTable" type="xs:string"/>
+        <xs:attribute name="systemRequired" type="xs:boolean"/>
+        <xs:attribute name="length" type="xs:int"/>
+        <xs:attribute name="alignment" type="xs:string"/>
+        <xs:attribute name="referenceKey" type="xs:string"/>
+        <xs:attribute name="referenceLabel" type="xs:string"/>
+        <xs:attribute name="referenceFilter" type="xs:boolean"/>
+        <xs:attribute name="referenceClausefilter" type="xs:string"/>
+        <xs:attribute name="operators" type="xs:string"/>
+        <xs:attribute name="trueValue" type="xs:string"/>
+        <xs:attribute name="falseValue" type="xs:string"/>
+        <xs:attribute name="hideCondition" type="xs:string"/>
+        <xs:attribute name="requiredCondition" type="xs:string"/>
+        <xs:attribute name="readOnlyCondition" type="xs:string"/>
+        <xs:attribute name="type" type="xs:string"/>
+        <xs:attribute name="startDate" type="xs:string"/>
+        <xs:attribute name="endDate" type="xs:string"/>
+    </xs:complexType>
+
+    <!-- ================= STRUCTURE ================= -->
+    <xs:complexType name="StructureType">
+        <xs:sequence>
+            <xs:element name="Value" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+
+        <!-- ATTRIBUTES -->
+        <xs:attribute name="visible" type="xs:boolean"/>
+        <xs:attribute name="mandatory" type="xs:boolean"/>
+        <xs:attribute name="editable" type="xs:boolean"/>
+    </xs:complexType>
+
+</xs:schema>
